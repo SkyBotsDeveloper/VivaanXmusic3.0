@@ -10,7 +10,7 @@ gradio_client==2.7.2
 gpytranslate
 gtts
 heroku3
-httpx[http2]==0.28.1
+httpx[http2]==0.29.0
 indic-transliteration
 kurigram==2.2.27
 motor
