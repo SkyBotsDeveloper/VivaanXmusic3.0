@@ -74,7 +74,7 @@
     "WORKER_FALLBACK_API_URL": {
       "description": "(Optional) YouTube fallback converter API endpoint.",
       "required": false,
-      "value": "https://youtubenewapi.skybotsdeveloper.workers.dev"
+      "value": "https://sky-ytapi.ailuna11880.workers.dev"
     },
     "WORKER_FALLBACK_API_KEY": {
       "description": "(Optional) API key for the YouTube fallback converter API.",

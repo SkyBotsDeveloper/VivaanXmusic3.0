@@ -34,11 +34,19 @@ from config import DURATION_LIMIT, YT_API_KEY, YTPROXY_URL, autoclean
 
 logger = LOGGER(__name__)
 
-# Worker API (kept configurable through env for production overrides)
-WORKER_FALLBACK_API_URL = os.getenv(
-    "WORKER_FALLBACK_API_URL",
-    "https://youtubenewapi.skybotsdeveloper.workers.dev",
-).strip()
+DEFAULT_WORKER_FALLBACK_API_URL = "https://sky-ytapi.ailuna11880.workers.dev"
+LEGACY_WORKER_FALLBACK_API_URL = "https://youtubenewapi.skybotsdeveloper.workers.dev"
+
+
+def _worker_api_url_from_env():
+    value = os.getenv("WORKER_FALLBACK_API_URL", DEFAULT_WORKER_FALLBACK_API_URL).strip()
+    # Existing Heroku config vars survive /update; migrate only the old default.
+    if value.rstrip("/") == LEGACY_WORKER_FALLBACK_API_URL:
+        return DEFAULT_WORKER_FALLBACK_API_URL
+    return value
+
+
+WORKER_FALLBACK_API_URL = _worker_api_url_from_env()
 WORKER_FALLBACK_API_KEY = os.getenv("WORKER_FALLBACK_API_KEY", "itsmesid").strip()
 YTPROXY = (YTPROXY_URL or "").strip().rstrip("/")
 YT_API_KEY = (YT_API_KEY or "").strip()
